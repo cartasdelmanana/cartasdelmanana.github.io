@@ -221,20 +221,10 @@ Te quiero.</p>
   // Aviso privado: un solo mensaje "abierta", sin IP ni datos de Dafne.
   const topic='cdm-eacb67cbe332ee10';
   function ping(){
-    if(!preview){try{if(localStorage.getItem('cdm-ping'))return;localStorage.setItem('cdm-ping','1')}catch(e){}}
-    const m=preview?'Prueba: las notificaciones funcionan 🔔':'Dafne acaba de abrir tu carta 💌';
-    const base='https://ntfy.sh/'+topic;
-    const q=t=>base+'/publish?message='+encodeURIComponent(t);
-    if(preview){
-      // Diagnóstico: cuatro vías, cada una con su letra
-      try{new Image().src=q('Prueba A (imagen)')}catch(e){}
-      try{const f=document.createElement('iframe');f.hidden=true;f.src=q('Prueba B (iframe)');document.body.appendChild(f)}catch(e){}
-      try{navigator.sendBeacon(base,'Prueba C (beacon)')}catch(e){}
-      try{fetch(q('Prueba D (fetch)'),{mode:'no-cors'}).catch(()=>{})}catch(e){}
-      note.textContent='Enviadas 4 pruebas (A, B, C, D). Mira cuáles te llegan a ntfy y dímelo.';
-      return;
-    }
-    try{new Image().src=q(m)}catch(e){}
+    if(preview)return;
+    try{if(localStorage.getItem('cdm-ping'))return;localStorage.setItem('cdm-ping','1')}catch(e){}
+    const m='Dafne acaba de abrir tu carta 💌';
+    try{new Image().src='https://ntfy.sh/'+topic+'/publish?message='+encodeURIComponent(m)}catch(e){}
   }
 
   function open(){
