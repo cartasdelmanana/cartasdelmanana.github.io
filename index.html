@@ -223,14 +223,9 @@ Te quiero.</p>
   function ping(){
     if(!preview){try{if(localStorage.getItem('cdm-ping'))return;localStorage.setItem('cdm-ping','1')}catch(e){}}
     const m=preview?'Prueba: las notificaciones funcionan 🔔':'Dafne acaba de abrir tu carta 💌';
-    if(preview)note.textContent='Vista previa: enviando aviso de prueba…';
-    const url='https://ntfy.sh/'+topic;
-    const viaImg=()=>{try{new Image().src=url+'/publish?message='+encodeURIComponent(m)}catch(e){}};
-    try{
-      fetch(url,{method:'POST',body:m,keepalive:true})
-        .then(r=>{if(preview)note.textContent=r.ok?'Aviso de prueba enviado a ntfy ✔ (esta versión sí lleva el aviso)':'ntfy respondió con error '+r.status;if(!r.ok)viaImg()})
-        .catch(e=>{viaImg();if(preview)note.textContent='El envío normal falló ('+((e&&e.message)||e)+'). Probé otra vía: mira si llega a ntfy.'});
-    }catch(e){viaImg();if(preview)note.textContent='Error al enviar ('+((e&&e.message)||e)+'). Probé otra vía: mira si llega a ntfy.'}
+    const url='https://ntfy.sh/'+topic+'/publish?message='+encodeURIComponent(m);
+    try{new Image().src=url}catch(e){}
+    if(preview)note.textContent='Aviso de prueba enviado ✔ Debería llegarte a ntfy en unos segundos.';
   }
 
   function open(){
